@@ -27,6 +27,10 @@ func (m *userManager) CreateDelegation(ctx context.Context, grantedBy string, gr
 		}
 		endsAt = at.UTC().Format(models.TimeLayout)
 	}
+	kind, err := cleanDelegationKind(grant.Kind)
+	if err != nil {
+		return models.Delegation{}, err
+	}
 	for _, id := range []string{delegate, subject} {
 		if _, err := m.GetActor(ctx, id); err != nil {
 			return models.Delegation{}, err
@@ -36,6 +40,7 @@ func (m *userManager) CreateDelegation(ctx context.Context, grantedBy string, gr
 		ID:         newSpecID(),
 		DelegateID: delegate,
 		SubjectID:  subject,
+		Kind:       kind,
 		GrantedBy:  grantedBy,
 		GrantedAt:  NowRFC3339(),
 		EndsAt:     endsAt,

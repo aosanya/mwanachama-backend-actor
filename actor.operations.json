@@ -64,6 +64,9 @@
     "ErrInvalidDelegation": 400,
     "ErrDelegationNotFound": 404,
     "ErrDelegationRevoked": 409,
+    "ErrNotTheDelegate": 403,
+    "ErrDelegationAccepted": 409,
+    "ErrDelegationLapsed": 409,
     "ErrNotInGroup": 404,
     "ErrRemoverRequired": 400
   },
@@ -2577,6 +2580,58 @@
         }
       ],
       "tool": "actor_list_delegations"
+    },
+    "list_delegations_of_kind": {
+      "method": "GET",
+      "path": "/actors/{actor_id}/delegations/kind/{kind}",
+      "call": "ListDelegationsOfKind",
+      "action": "actor.delegation.list_of_kind",
+      "title": "List an actor's delegations of one kind",
+      "description": "Every delegation of one kind naming the actor as delegate or subject, pending, accepted, revoked and lapsed ones included, oldest first. A blank kind is refused.",
+      "args": [
+        {
+          "from": "path",
+          "as": "actor_id",
+          "description": "The actor whose delegations to list."
+        },
+        {
+          "from": "path",
+          "as": "kind",
+          "description": "The kind to keep, spelled as the agency names it."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_list_delegations_of_kind"
+    },
+    "accept_delegation": {
+      "method": "POST",
+      "path": "/delegations/{delegation_id}/accept",
+      "call": "AcceptDelegation",
+      "action": "actor.delegation.accept",
+      "title": "Accept a delegation",
+      "description": "The delegate accepts a delegation made to them. Only the delegate may; a revoked, lapsed or already accepted delegation is refused.",
+      "args": [
+        {
+          "from": "path",
+          "as": "delegation_id",
+          "description": "The delegation to accept."
+        },
+        {
+          "from": "caller",
+          "as": "actor_id",
+          "description": "The delegate accepting, resolved from the session rather than the request body."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_accept_delegation"
     }
   }
 }

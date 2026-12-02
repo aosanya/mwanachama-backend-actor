@@ -5,6 +5,9 @@ one actor may act for another. "This councillor may file for this resident"
 was a convention, and the only audit of it was whatever got typed into the
 record (municipality template, member app decision 283).
 
+The kind, the accepted state and the accept route came later: see
+[delegation-kind-and-actor-erase.md](delegation-kind-and-actor-erase.md).
+
 ## The record
 
 `delegation` is a role of its own: `delegate_id` (the actor allowed to act),

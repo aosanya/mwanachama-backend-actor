@@ -129,6 +129,12 @@ var ErrDelegationNotFound = errors.New("mwanachamaactor: delegation not found")
 
 var ErrDelegationRevoked = errors.New("mwanachamaactor: the delegation is already revoked")
 
+var ErrNotTheDelegate = errors.New("mwanachamaactor: only the delegate may accept a delegation")
+
+var ErrDelegationAccepted = errors.New("mwanachamaactor: the delegation is already accepted")
+
+var ErrDelegationLapsed = errors.New("mwanachamaactor: the delegation has lapsed")
+
 var ErrConflict = errors.New("mwanachamaactor: another write got there first, try again")
 
 var ErrBoundaryNotAnArea = errors.New("mwanachamaactor: a group boundary must be a Polygon or MultiPolygon")

@@ -121,6 +121,10 @@ type UserManager interface {
 
 	ListDelegations(ctx context.Context, actorID string) ([]Delegation, error)
 
+	ListDelegationsOfKind(ctx context.Context, actorID, kind string) ([]Delegation, error)
+
+	AcceptDelegation(ctx context.Context, delegationID, actorID string) (Delegation, error)
+
 	ActsFor(ctx context.Context, delegateID, subjectID string) (bool, error)
 
 	ListActorsForGroup(ctx context.Context, groupID string) ([]ActorGroupAssignment, error)
