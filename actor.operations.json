@@ -65,6 +65,7 @@
     "ErrDelegationNotFound": 404,
     "ErrDelegationRevoked": 409,
     "ErrNotTheDelegate": 403,
+    "ErrSoleGroupLeader": 409,
     "ErrDelegationAccepted": 409,
     "ErrDelegationLapsed": 409,
     "ErrNotInGroup": 404,
@@ -2507,6 +2508,32 @@
         }
       ],
       "tool": "actor_withdraw_group_population"
+    },
+    "erase_actor": {
+      "method": "POST",
+      "path": "/actors/{actor_id}/erase",
+      "call": "EraseActor",
+      "action": "actor.actor.erase",
+      "title": "Erase an actor",
+      "description": "Remove a person from the module for good: their name and attributes, seats, group assignments, removal and eviction records, join requests, decisions and invitations. Live delegations they hold as delegate are revoked by the caller; delegations naming them as subject stay. Refused while they are the only leader of a group. Records the host keeps elsewhere are removed by the host before it calls this.",
+      "args": [
+        {
+          "from": "path",
+          "as": "actor_id",
+          "description": "The actor to erase."
+        },
+        {
+          "from": "caller",
+          "as": "erased_by",
+          "description": "Who erases them, resolved from the session rather than the request body."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_erase_actor"
     },
     "create_delegation": {
       "method": "POST",

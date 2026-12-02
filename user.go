@@ -63,6 +63,8 @@ type UserManager interface {
 
 	CreateActor(ctx context.Context, a Actor) (Actor, error)
 
+	EraseActor(ctx context.Context, actorID, erasedBy string) (models.ActorErasure, error)
+
 	EnsureActor(ctx context.Context, id string) (Actor, error)
 
 	GetActor(ctx context.Context, id string) (Actor, error)

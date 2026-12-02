@@ -26,6 +26,7 @@ var sentinels = map[string]error{
 	"ErrInvalidDelegation":      mwanachamaactor.ErrInvalidDelegation,
 	"ErrDelegationNotFound":     mwanachamaactor.ErrDelegationNotFound,
 	"ErrDelegationRevoked":      mwanachamaactor.ErrDelegationRevoked,
+	"ErrSoleGroupLeader":        mwanachamaactor.ErrSoleGroupLeader,
 	"ErrNotTheDelegate":         mwanachamaactor.ErrNotTheDelegate,
 	"ErrDelegationAccepted":     mwanachamaactor.ErrDelegationAccepted,
 	"ErrDelegationLapsed":       mwanachamaactor.ErrDelegationLapsed,

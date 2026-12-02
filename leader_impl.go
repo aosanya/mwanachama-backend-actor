@@ -33,24 +33,24 @@ func (m *userManager) SetRoleKindLeadsGroup(ctx context.Context, kindID string, 
 	return out, nil
 }
 
-func (m *userManager) leadingSeats(tx *gorm.DB, actorID string) *gorm.DB {
-	leadingKinds := m.from(tx, roleRoleKind).Select("id").
+func (m *userManager) leadingKindIDs(tx *gorm.DB) *gorm.DB {
+	return m.from(tx, roleRoleKind).Select("id").
 		Where("leads_group = ?", true).
 		Where("retired_at = ''")
+}
+
+func (m *userManager) leadingSeats(tx *gorm.DB, actorID string) *gorm.DB {
 	return m.from(tx, roleActorRoleAssignment).Select("group_id").
 		Where("actor_id = ? AND active", actorID).
-		Where("kind_id IN (?)", leadingKinds)
+		Where("kind_id IN (?)", m.leadingKindIDs(tx))
 }
 
 func (m *userManager) ListGroupLeaders(ctx context.Context, groupID string) ([]models.GroupLeader, error) {
 	tx := m.db.WithContext(ctx)
-	leadingKinds := m.from(tx, roleRoleKind).Select("id").
-		Where("leads_group = ?", true).
-		Where("retired_at = ''")
 	var ids []string
 	err := m.from(tx, roleActorRoleAssignment).
 		Where("group_id = ? AND active", strings.TrimSpace(groupID)).
-		Where("kind_id IN (?)", leadingKinds).
+		Where("kind_id IN (?)", m.leadingKindIDs(tx)).
 		Distinct().
 		Pluck("actor_id", &ids).Error
 	if err != nil {
