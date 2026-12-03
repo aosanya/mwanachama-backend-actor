@@ -129,6 +129,18 @@ type UserManager interface {
 
 	ActsFor(ctx context.Context, delegateID, subjectID string) (bool, error)
 
+	LinkPeople(ctx context.Context, createdBy string, req models.LinkRequest) (models.Link, error)
+
+	UnlinkPeople(ctx context.Context, linkID, endedBy string) (models.Link, error)
+
+	ListLinksFrom(ctx context.Context, personID, kind string) ([]models.Link, error)
+
+	ListLinksTo(ctx context.Context, personID, kind string) ([]models.Link, error)
+
+	ListLinkHistory(ctx context.Context, personID string) ([]models.Link, error)
+
+	EndLinksOnDeparture(ctx context.Context, personID string) ([]models.Link, error)
+
 	ListActorsForGroup(ctx context.Context, groupID string) ([]ActorGroupAssignment, error)
 	ListGroupLeaders(ctx context.Context, groupID string) ([]models.GroupLeader, error)
 	ListGroupRoster(ctx context.Context, groupID, afterActorID string, limit int, search string) ([]ActorGroupAssignment, error)

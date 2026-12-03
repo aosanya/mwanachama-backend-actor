@@ -24,6 +24,7 @@ var carriers = map[string]string{
 	"join_decision":          "JoinDecision",
 	"group_removal":          "GroupRemoval",
 	"delegation":             "Delegation",
+	"person_link":            "Link",
 	"group_invitation":       "GroupInvitation",
 	"code_sequence":          "CodeSequence",
 	"code_format":            "CodeFormat",

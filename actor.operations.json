@@ -69,7 +69,11 @@
     "ErrDelegationAccepted": 409,
     "ErrDelegationLapsed": 409,
     "ErrNotInGroup": 404,
-    "ErrRemoverRequired": 400
+    "ErrRemoverRequired": 400,
+    "ErrInvalidLink": 400,
+    "ErrLinkNotFound": 404,
+    "ErrLinkEnded": 409,
+    "ErrNoSharedGroup": 409
   },
   "operations": {
     "create_actor": {
@@ -2659,6 +2663,152 @@
         }
       ],
       "tool": "actor_accept_delegation"
+    },
+    "link_people": {
+      "method": "POST",
+      "path": "/links",
+      "call": "LinkPeople",
+      "action": "actor.link.create",
+      "title": "Link two people",
+      "description": "Link one person to another with a kind of the caller's own wording, such as tutor or guardian. Both must exist, must differ and must share a group, otherwise the link is refused. Linking the same pair with the same kind again returns the link already standing. The creator is the caller, never the body. Who may link is the mount's gate on this action.",
+      "args": [
+        {
+          "from": "caller",
+          "as": "created_by",
+          "description": "Who creates it, resolved from the session rather than the request body."
+        },
+        {
+          "from": "body",
+          "whole": true,
+          "description": "The person, the person linked to, and the kind."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_link_people"
+    },
+    "unlink_people": {
+      "method": "POST",
+      "path": "/links/{link_id}/unlink",
+      "call": "UnlinkPeople",
+      "action": "actor.link.end",
+      "title": "Unlink two people",
+      "description": "End a link now. The record stays, stamped with who ended it and when; ending one twice is refused. Who may unlink is the mount's gate on this action.",
+      "args": [
+        {
+          "from": "path",
+          "as": "link_id",
+          "description": "The link to end."
+        },
+        {
+          "from": "caller",
+          "as": "ended_by",
+          "description": "Who ends it, resolved from the session rather than the request body."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_unlink_people"
+    },
+    "list_links_from": {
+      "method": "GET",
+      "path": "/actors/{actor_id}/links",
+      "call": "ListLinksFrom",
+      "action": "actor.link.list_from",
+      "title": "List the people a person is linked to",
+      "description": "Every standing link that starts at the person, oldest first, optionally of one kind. Ended links are left out.",
+      "args": [
+        {
+          "from": "path",
+          "as": "actor_id",
+          "description": "The person the links start at."
+        },
+        {
+          "from": "query",
+          "as": "kind",
+          "description": "Keep only links of this kind; leave out for every kind."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_list_links_from"
+    },
+    "list_links_to": {
+      "method": "GET",
+      "path": "/actors/{actor_id}/linked-by",
+      "call": "ListLinksTo",
+      "action": "actor.link.list_to",
+      "title": "List the people linked to a person",
+      "description": "Every standing link that points at the person, oldest first, optionally of one kind. Ended links are left out.",
+      "args": [
+        {
+          "from": "path",
+          "as": "actor_id",
+          "description": "The person the links point at."
+        },
+        {
+          "from": "query",
+          "as": "kind",
+          "description": "Keep only links of this kind; leave out for every kind."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_list_links_to"
+    },
+    "list_link_history": {
+      "method": "GET",
+      "path": "/actors/{actor_id}/links/history",
+      "call": "ListLinkHistory",
+      "action": "actor.link.history",
+      "title": "List a person's links with the ended ones",
+      "description": "Every link that starts or ends at the person, standing and ended, oldest first.",
+      "args": [
+        {
+          "from": "path",
+          "as": "actor_id",
+          "description": "The person whose links to list."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_list_link_history"
+    },
+    "end_links_on_departure": {
+      "method": "POST",
+      "path": "/actors/{actor_id}/links/end-on-departure",
+      "call": "EndLinksOnDeparture",
+      "action": "actor.link.end_on_departure",
+      "title": "End a person's links that no group holds together",
+      "description": "End every standing link of the person whose two ends no longer share a group, keeping each as history. Leaving a group and ending a seat already do this; the call is for a host that wants to run it by hand.",
+      "args": [
+        {
+          "from": "path",
+          "as": "actor_id",
+          "description": "The person who departed."
+        }
+      ],
+      "returns": [
+        {
+          "body": true
+        }
+      ],
+      "tool": "actor_end_links_on_departure"
     }
   }
 }

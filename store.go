@@ -26,6 +26,7 @@ const (
 	roleJoinDecision         = "join_decision"
 	roleGroupRemoval         = "group_removal"
 	roleDelegation           = "delegation"
+	roleLink                 = "person_link"
 	roleGroupInvitation      = "group_invitation"
 	roleCodeSequence         = "code_sequence"
 	roleCodeFormat           = "code_format"
@@ -47,6 +48,7 @@ func carriers() map[string]any {
 		roleJoinDecision:         models.JoinDecision{},
 		roleGroupRemoval:         models.GroupRemoval{},
 		roleDelegation:           models.Delegation{},
+		roleLink:                 models.Link{},
 		roleGroupInvitation:      models.GroupInvitation{},
 		roleCodeSequence:         models.CodeSequence{},
 		roleCodeFormat:           models.CodeFormat{},

@@ -104,6 +104,12 @@
       "name": "delegation",
       "table": "delegations",
       "description": "One member allowed to act for another, kept after it is revoked."
+    },
+    {
+      "role": "person_link",
+      "name": "person_link",
+      "table": "person_links",
+      "description": "One person linked to another with a kind, kept after it ends."
     }
   ]
 }

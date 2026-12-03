@@ -137,6 +137,14 @@ var ErrDelegationAccepted = errors.New("mwanachamaactor: the delegation is alrea
 
 var ErrDelegationLapsed = errors.New("mwanachamaactor: the delegation has lapsed")
 
+var ErrInvalidLink = errors.New("mwanachamaactor: a link names its creator, two different people and a kind")
+
+var ErrLinkNotFound = errors.New("mwanachamaactor: link not found")
+
+var ErrLinkEnded = errors.New("mwanachamaactor: the link has already ended")
+
+var ErrNoSharedGroup = errors.New("mwanachamaactor: two people can be linked only when they share a group")
+
 var ErrConflict = errors.New("mwanachamaactor: another write got there first, try again")
 
 var ErrBoundaryNotAnArea = errors.New("mwanachamaactor: a group boundary must be a Polygon or MultiPolygon")

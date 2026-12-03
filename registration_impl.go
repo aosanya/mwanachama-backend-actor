@@ -95,6 +95,9 @@ func (m *userManager) Deregister(ctx context.Context, actorID, groupID string) (
 	if err != nil {
 		return ActorGroupAssignment{}, false, fmt.Errorf("Deregister: %w", err)
 	}
+	if _, err := m.EndLinksOnDeparture(ctx, actorID); err != nil {
+		return ActorGroupAssignment{}, false, fmt.Errorf("Deregister: %w", err)
+	}
 	return held, true, nil
 }
 

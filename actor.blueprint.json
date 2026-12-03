@@ -1209,6 +1209,78 @@
           ]
         }
       ]
+    },
+    {
+      "role": "person_link",
+      "description": "One person linked to another with a kind of the caller's own wording, kept as its own record. Ending it stamps the record rather than deleting it, so the history of who was linked to whom stays.",
+      "fields": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Storage key, opaque to callers and minted by the store.",
+          "primary": true
+        },
+        {
+          "name": "person_id",
+          "type": "string",
+          "description": "The person the link starts at.",
+          "required": true
+        },
+        {
+          "name": "linked_id",
+          "type": "string",
+          "description": "The person the link points at.",
+          "required": true
+        },
+        {
+          "name": "kind",
+          "type": "string",
+          "description": "The caller's own word for the link, such as tutor or guardian; 1 to 64 characters with no slash.",
+          "required": true
+        },
+        {
+          "name": "created_by",
+          "type": "string",
+          "description": "Who created it, as the mount names its caller.",
+          "required": true
+        },
+        {
+          "name": "created_at",
+          "type": "timestamp",
+          "description": "When it was created."
+        },
+        {
+          "name": "ended_by",
+          "type": "string",
+          "description": "Who ended it, as the mount names its caller; empty while it stands."
+        },
+        {
+          "name": "ended_at",
+          "type": "timestamp",
+          "description": "When it ended; empty while it stands."
+        },
+        {
+          "name": "ended_reason",
+          "type": "string",
+          "description": "Why it ended, unlinked or departed; empty while it stands."
+        }
+      ],
+      "indexes": [
+        {
+          "name": "person",
+          "description": "Finds the people one person is linked to.",
+          "fields": [
+            "person_id"
+          ]
+        },
+        {
+          "name": "linked",
+          "description": "Finds the people linked to one person.",
+          "fields": [
+            "linked_id"
+          ]
+        }
+      ]
     }
   ],
   "settings": [

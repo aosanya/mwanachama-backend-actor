@@ -108,10 +108,15 @@ func (m *userManager) deactivateRole(ctx context.Context, id string, reason mode
 	if res.Error != nil {
 		return fmt.Errorf("deactivateRole: %w", res.Error)
 	}
+	seat, err := m.GetRoleAssignment(ctx, id)
+	if err != nil {
+		return err
+	}
 	if res.RowsAffected == 0 {
-		if _, err := m.GetRoleAssignment(ctx, id); err != nil {
-			return err
-		}
+		return nil
+	}
+	if _, err := m.EndLinksOnDeparture(ctx, seat.ActorID); err != nil {
+		return fmt.Errorf("deactivateRole: %w", err)
 	}
 	return nil
 }
